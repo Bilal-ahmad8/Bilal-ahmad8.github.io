@@ -1,659 +1,838 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bilal Ahmad - Data Scientist & AI Engineer</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #0a0a0a;
-            color: #e2e8f0;
-        }
-        .gradient-text {
-            background: linear-gradient(to right, #4f46e5, #ec4899);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .card {
-            background-color: #1e1b4b;
-            border: 1px solid #312e81;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        .card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 25px -5px rgba(79, 70, 229, 0.2), 0 10px 10px -5px rgba(79, 70, 229, 0.1);
-        }
-        .tag {
-            background-color: #312e81;
-            color: #c7d2fe;
-        }
-        #hero-canvas {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-        }
-        .nav-link {
-            position: relative;
-            transition: color 0.3s;
-        }
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -4px;
-            left: 50%;
-            transform: translateX(-50%);
-            background-color: #ec4899;
-            transition: width 0.35s;
-        }
-        .nav-link:hover::after {
-            width: 100%;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bilal Ahmad Beg — AI Engineer</title>
+  <meta name="description" content="AI Engineer building production retrieval, ranking, and multi-agent LLM systems with FastAPI, Qdrant, LangGraph, Redis, and Azure." />
 
-        /* Custom styles for Key Projects */
-        .key-project-card {
-            background-color: #2b266d; /* Slightly different background for emphasis */
-            border: 2px solid #6d28d9; /* More prominent border */
-            transform: scale(1.02); /* Slightly larger initially */
-        }
-        .key-project-card:hover {
-            transform: translateY(-15px) scale(1.05); /* More pronounced hover effect */
-            box-shadow: 0 25px 35px -8px rgba(109, 40, 217, 0.3), 0 12px 12px -6px rgba(109, 40, 217, 0.2);
-        }
-         /* Styles for text truncation and expansion */
-        .key-project-description {
-            display: -webkit-box;
-            -webkit-line-clamp: 3; /* Limit to 3 lines by default */
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-            text-overflow: ellipsis; /* For single line, but helps conceptually */
-            transition: max-height 0.3s ease-out; /* Smooth transition for expansion */
-        }
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
-        .key-project-description.expanded {
-            -webkit-line-clamp: unset; /* Show full text */
-            overflow: visible;
-            max-height: none; /* Allow it to take full height */
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            bg: '#09090b',
+            surface: '#111114',
+            surfaceHover: '#16161a',
+            border: 'rgba(255, 255, 255, 0.08)',
+            borderHover: 'rgba(255, 255, 255, 0.18)',
+          }
         }
+      }
+    }
+  </script>
 
-        .read-more-btn {
-            cursor: pointer;
-            display: none; /* Hidden by default, shown by JS if text is truncated */
-        }
-    </style>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: #09090b;
+      color: #e4e4e7;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle engineering dot/grid backdrop */
+    .bg-grid {
+      background-size: 48px 48px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+
+    /* Ambient top glow */
+    .hero-glow {
+      background: radial-gradient(60% 50% at 50% 0%, rgba(56, 189, 248, 0.12) 0%, rgba(99, 102, 241, 0.06) 45%, transparent 100%);
+    }
+
+    /* Spotlight bento card */
+    .bento-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(24, 24, 27, 0.72) 0%, rgba(15, 15, 18, 0.85) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .bento-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        500px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(56, 189, 248, 0.08),
+        transparent 45%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .bento-card:hover {
+      border-color: rgba(255, 255, 255, 0.18);
+      transform: translateY(-2px);
+    }
+
+    .bento-card:hover::before {
+      opacity: 1;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Pill tags */
+    .pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #a1a1aa;
+      padding: 0.22rem 0.58rem;
+      border-radius: 9999px;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .pill:hover {
+      color: #f4f4f5;
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Filter buttons */
+    .filter-btn.active {
+      background-color: #f4f4f5;
+      color: #09090b;
+      border-color: #f4f4f5;
+    }
+  </style>
 </head>
-<body class="relative">
+<body class="bg-grid antialiased selection:bg-sky-500/30 selection:text-sky-200">
 
-    <canvas id="hero-canvas"></canvas>
+  <!-- Ambient Top Glow -->
+  <div class="pointer-events-none fixed inset-x-0 top-0 h-[520px] hero-glow z-0"></div>
 
-    <div class="relative z-10">
-        <header class="fixed top-0 left-0 right-0 bg-black/30 backdrop-blur-md z-50">
-            <div class="container mx-auto px-6 py-4 flex justify-between items-center">
-                <a href="#" class="text-2xl font-bold gradient-text">BA</a>
-                <nav class="hidden md:flex space-x-8">
-                    <a href="#about" class="nav-link text-slate-300 hover:text-white">About</a>
-                    <a href="#skills" class="nav-link text-slate-300 hover:text-white">Skills</a>
-                    <a href="#projects" class="nav-link text-slate-300 hover:text-white">Projects</a>
-                    <a href="#experience" class="nav-link text-slate-300 hover:text-white">Experience</a>
-                    <a href="#contact" class="nav-link text-slate-300 hover:text-white">Contact</a>
-                </nav>
-                <a href="https://drive.google.com/file/d/1zZzJfKgwylbwbCSqOUieK9Z7iamzCwwT/view?usp=sharing" target="_blank" class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors">Download CV</a>
-            </div>
-        </header>
+  <!-- Navigation -->
+  <header class="sticky top-0 z-50 border-b border-white/[0.06] bg-[#09090b]/80 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-3.5">
+      <a href="#home" class="flex items-center gap-2.5 group">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] font-mono text-xs font-semibold text-white group-hover:border-sky-400/50 transition-colors">
+          BA
+        </span>
+        <span class="text-sm font-semibold tracking-tight text-zinc-100">Bilal Ahmad Beg</span>
+      </a>
 
-        <section id="home" class="min-h-screen flex items-center justify-center text-center">
-            <div class="container mx-auto px-6">
-                <h1 class="text-4xl md:text-6xl font-extrabold text-white leading-tight mb-4">
-                    Hi, I'm Bilal Ahmad
-                </h1>
-                <h2 class="text-2xl md:text-4xl font-semibold gradient-text mb-4">
-                    Data Scientist & AI Engineer
-                </h2>
-                <p class="max-w-3xl mx-auto text-slate-400 text-lg md:text-xl mb-8">
-                    I transform complex data into actionable insights and build intelligent systems that solve real-world problems.
-                </p>
-                <p class="text-indigo-300 text-xl font-medium mb-10">
-                    Bringing 9+ Projects of practical experience to the forefront of AI/ML.
-                </p>
+      <nav class="hidden md:flex items-center gap-7 text-sm text-zinc-400">
+        <a href="#experience" class="hover:text-white transition-colors">Experience</a>
+        <a href="#projects" class="hover:text-white transition-colors">Projects</a>
+        <a href="#skills" class="hover:text-white transition-colors">Stack</a>
+        <a href="#education" class="hover:text-white transition-colors">Education</a>
+        <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+      </nav>
 
-                <div class="mt-10 flex justify-center gap-4">
-                    <a href="#projects" class="px-8 py-3 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700 transition-all duration-300 transform hover:scale-105">View My Work</a>
-                    <a href="#contact" class="px-8 py-3 bg-gray-700 text-white font-semibold rounded-lg hover:bg-gray-600 transition-all duration-300 transform hover:scale-105">Get In Touch</a>
-                </div>
-            </div>
-        </section>
+      <div class="hidden md:flex items-center gap-3">
+        <!-- Update this href when you upload your new Bilal_Ahmad_Beg_Resume.pdf to Drive -->
+        <a
+          href="https://drive.google.com/file/d/1zZzJfKgwylbwbCSqOUieK9Z7iamzCwwT/view?usp=sharing"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white text-zinc-950 px-3.5 py-1.5 text-xs font-semibold hover:bg-zinc-200 transition-colors"
+        >
+          Resume
+          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+          </svg>
+        </a>
+      </div>
 
-        <section id="about" class="py-20 bg-black/20">
-            <div class="container mx-auto px-6">
-                <h2 class="text-4xl font-bold text-center mb-12 text-white">About Me</h2>
-                <div class="flex flex-col md:flex-row items-center gap-12">
-                    
-                    <div class="md:w-3/3 mx-auto">
-                        <p class="text-slate-300 text-lg mb-4">
-                            Hi, I’m Bilal Ahmad, a passionate Data Scientist and AI Engineer with a knack for uncovering hidden patterns in data and transforming them into meaningful insights. As a recent graduate, I’m excited to dive into the world of Machine Learning and Artificial Intelligence to solve real-world problems.
-                        </p>
-                        <p class="text-slate-300 text-lg mb-4">
-                            I’ve honed my skills in Python, data analysis, and building predictive models. My expertise lies in statistical analysis, machine learning model development,End-to-End pipelines, AI agents, RAG application and data visualization. I'm driven by a curiosity to understand the 'why' behind the data and to build solutions that not only perform well but are also interpretable and impactful.
-                        </p>
-                        <p class="text-slate-300 text-lg">
-                            My goal is to create smart solutions that can drive impactful change in businesses and everyday life. When I'm not wrangling data, you can find me exploring the latest research in AI or contributing to open-source projects. Explore my portfolio, and feel free to reach out if you’re interested in collaborating or have any questions!
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="skills" class="py-20">
-            <div class="container mx-auto px-6">
-                <h2 class="text-4xl font-bold text-center mb-12 text-white">Technical Skills</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-
-                    <div class="card p-6 rounded-lg text-center">
-                        <div class="flex items-center justify-center text-indigo-400 mb-4">
-                            <i class="fas fa-code text-4xl"></i>
-                        </div>
-                        <h3 class="text-2xl font-bold text-white mb-4">Programming</h3>
-                        <div class="flex flex-wrap justify-center gap-2">
-                            <span class="tag text-sm font-semibold px-3 py-1 rounded-full">Python</span>
-                        </div>
-                    </div>
-
-                    <div class="card p-6 rounded-lg text-center">
-                        <div class="flex items-center justify-center text-indigo-400 mb-4">
-                            <i class="fas fa-brain text-4xl"></i>
-                        </div>
-                        <h3 class="text-2xl font-bold text-white mb-4">Machine Learning & AI</h3>
-                        <div class="flex flex-wrap justify-center gap-2">
-                            <span class="tag text-sm font-semibold px-3 py-1 rounded-full">Supervised Learning</span>
-                            <span class="tag text-sm font-semibold px-3 py-1 rounded-full">Unsupervised Learning</span>
-                            <span class="tag text-sm font-semibold px-3 py-1 rounded-full">Deep Learning</span>
-                            <span class="tag text-sm font-semibold px-3 py-1 rounded-full">Transformers (GPT, BERT)</span>
-                            <span class="tag text-sm font-semibold px-3 py-1 rounded-full">Generative AI</span>
-                            <span class="tag text-sm font-semibold px-3 py-1 rounded-full">AI Agents</span>
-                        </div>
-                    </div>
-
-                    <div class="card p-6 rounded-lg text-center">
-                        <div class="flex items-center justify-center text-indigo-400 mb-4">
-                            <i class="fas fa-cubes text-4xl"></i>
-                        </div>
-                        <h3 class="text-2xl font-bold text-white mb-4">Frameworks/Libraries</h3>
-                        <div class="flex flex-wrap justify-center gap-2">
-                            <span class="tag text-sm font-semibold px-3 py-1 rounded-full">Scikit-learn</span>
-                            <span class="tag text-sm font-semibold px-3 py-1 rounded-full">PyTorch</span>
-                            <span class="tag text-sm font-semibold px-3 py-1 rounded-full">Keras</span>
-                            <span class="tag text-sm font-semibold px-3 py-1 rounded-full">XGBoost</span>
-                            <span class="tag text-sm font-semibold px-3 py-1 rounded-full">LGBoost</span>
-                            <span class="tag text-sm font-semibold px-3 py-1 rounded-full">CATBoost</span>
-                            <span class="tag text-sm font-semibold px-3 py-1 rounded-full">LangChain</span>
-                            <span class="tag text-sm font-semibold px-3 py-1 rounded-full">LangGraph</span>
-                            <span class="tag text-sm font-semibold px-3 py-1 rounded-full">Agno (phidata)</span>
-                        </div>
-                    </div>
-
-                    <div class="card p-6 rounded-lg text-center">
-                        <div class="flex items-center justify-center text-indigo-400 mb-4">
-                            <i class="fas fa-cogs text-4xl"></i>
-                        </div>
-                        <h3 class="text-2xl font-bold text-white mb-4">MLOps</h3>
-                        <div class="flex flex-wrap justify-center gap-2">
-                            <span class="tag text-sm font-semibold px-3 py-1 rounded-full">Pipelines</span>
-                            <span class="tag text-sm font-semibold px-3 py-1 rounded-full">Modular programming</span>
-                            <span class="tag text-sm font-semibold px-3 py-1 rounded-full">Git/GitHub</span>
-                            <span class="tag text-sm font-semibold px-3 py-1 rounded-full">DVC</span>
-                            <span class="tag text-sm font-semibold px-3 py-1 rounded-full">MLFlow</span>
-                            <span class="tag text-sm font-semibold px-3 py-1 rounded-full">DagsHub</span>
-                        </div>
-                    </div>
-
-                    <div class="card p-6 rounded-lg text-center">
-                        <div class="flex items-center justify-center text-indigo-400 mb-4">
-                            <i class="fas fa-tools text-4xl"></i>
-                        </div>
-                        <h3 class="text-2xl font-bold text-white mb-4">Familiar With</h3>
-                        <div class="flex flex-wrap justify-center gap-2">
-                            <span class="tag text-sm font-semibold px-3 py-1 rounded-full">AWS</span>
-                            <span class="tag text-sm font-semibold px-3 py-1 rounded-full">Apache Airflow</span>
-                            <span class="tag text-sm font-semibold px-3 py-1 rounded-full">Flask</span>
-                            <span class="tag text-sm font-semibold px-3 py-1 rounded-full">Docker</span>
-                            <span class="tag text-sm font-semibold px-3 py-1 rounded-full">SQL</span>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <section id="projects" class="py-20 bg-black/20">
-            <div class="container mx-auto px-6">
-                <h2 class="text-4xl font-bold text-center mb-12 text-white">My Projects</h2>
-
-                <h3 class="text-3xl font-bold text-center mb-8 text-white gradient-text">Key Projects</h3>
-                <div class="grid md:grid-cols-2 lg:grid-cols-2 gap-8 mb-16">
-                    <div class="card rounded-lg overflow-hidden key-project-card">
-                        <a href="https://github.com/Bilal-ahmad8/Advanced-Monitoring-System" target="_blank">
-                            <img src="pics/anomaly.jpeg" class="w-full h-48 object-cover" alt="Advanced Monitoring System">
-                            <div class="p-6">
-                                <h4 class="text-2xl font-bold text-white mb-2">Advanced Monitoring System</h4>
-                                </a>
-                                <p class="text-slate-400 mb-4 text-sm key-project-description">This project delivers a production-grade Real-Time CPU Anomaly Detector, moving beyond reactive alerts to predict and visualize subtle performance deviations before they escalate. It showcases a comprehensive understanding of Machine Learning Engineering from data ingestion to scalable deployment.
-                                Key Highlights: <br>
-                                
-                                • End-to-End Data Pipeline: Engineered real-time CPU metric ingestion via Prometheus and Windows Exporter for continuous operational insights.
-                                  <br>
-                                • Deep Learning Core: Developed an LSTM-based Autoencoder in PyTorch for highly accurate, unsupervised anomaly detection in time-series data.
-                                <br>
-                                • Production-Ready MLOps: Implemented MLflow for experiment tracking and Optuna for hyperparameter optimization, ensuring reproducible, high-performing models.
-                                <br>
-                                • Containerized Deployment: Architected with Docker for seamless, reproducible, and portable deployment across diverse environments.
-                                <br>
-                                • Intuitive Visualization: Created dynamic Grafana dashboards for clear, real-time visualization of metrics and anomalies, enabling rapid response.</p>
-                                <button class="read-more-btn text-indigo-400 hover:text-indigo-300 text-sm mt-2">Read More</button>
-                                <div class="flex flex-wrap gap-2 mb-4">
-                                    <span class="tag text-sm font-semibold px-3 py-1 rounded-full">Real-Time</span>
-                                    <span class="tag text-sm font-semibold px-3 py-1 rounded-full">MLOps</span>
-                                    <span class="tag text-sm font-semibold px-3 py-1 rounded-full">Data Science</span>
-                                </div>
-                                <div class="flex justify-end gap-4 mt-4">
-                                    <a href="https://github.com/Bilal-ahmad8/Advanced-Monitoring-System" target="_blank" class="text-indigo-400 hover:text-indigo-300">GitHub</a>
-                                </div>
-                            </div>
-                        
-                    </div>
-                    <div class="card rounded-lg overflow-hidden key-project-card">
-                        <a href="https://github.com/Bilal-ahmad8/AutoCV" target="_blank">
-                            <img src="pics/autocv.png" class="w-full h-48 object-cover" alt="AutoCV: Multi-AI Agent System for Resume Optimization & Job Matching">
-                            <div class="p-6">
-                                <h4 class="text-2xl font-bold text-white mb-2">AutoCV: Multi-AI Agent System for Resume Optimization & Job Matching </h4>
-                         </a>
-                                <p class="text-slate-400 mb-4 text-sm key-project-description">Engineered AutoCV, a Multi-AI Agent MVP designed to revolutionize job applications by intelligently matching users to suitable roles and tailoring resumes for superior ATS performance. This project showcases advanced AI orchestration and practical problem-solving in a critical career domain.<br>• Architected a Multi-AI Agent MVP using LangGraph and LangChain to process user resumes, identify suitable job opportunities, and generate tailored, ATS-optimized resumes.
-                                    Key Highlights:
-                                    <br>
-                                    • Pioneered a sophisticated job matching algorithm after iterating through multiple approaches, effectively connecting user skills with relevant job descriptions for enhanced relevancy and efficiency.
-                                    <br>
-                                    • Implemented robust agent orchestration with LangGraph, gaining granular control over AI agent thought processes, data flow, and output formatting, crucial for complex workflow automation.
-                                    <br>
-                                    • Developed dynamic resume generation capabilities using LaTeX, ensuring professional formatting and high ATS compatibility for tailored resumes.
-                                    <br>
-                                    • Gained deep practical experience in building stateful AI agent systems, overcoming challenges related to LLM control, prompt engineering, and workflow optimization.</p>
-                                <button class="read-more-btn text-indigo-400 hover:text-indigo-300 text-sm mt-2">Read More</button>
-                                <div class="flex flex-wrap gap-2 mb-4">
-                                    <span class="tag text-sm font-semibold px-3 py-1 rounded-full">LangGraph</span>
-                                    <span class="tag text-sm font-semibold px-3 py-1 rounded-full">LangChain</span>
-                                    <span class="tag text-sm font-semibold px-3 py-1 rounded-full">Critical Thinking</span>
-                                </div>
-                                <div class="flex justify-end gap-4 mt-4">
-                                    <a href="https://github.com/Bilal-ahmad8/AutoCV/blob/main/demo.mp4" target="_blank" class="text-indigo-400 hover:text-indigo-300">Demo Video</a>
-                                </div>
-                            </div>
-                    </div>
-                </div>
-
-                <h3 class="text-3xl font-bold text-center mb-8 text-white mt-16">Data Science Projects</h3>
-                
-                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-                  <div class="card rounded-lg overflow-hidden">
-                        <a href="https://github.com/Bilal-ahmad8/Brain-Tumor-Classification" target="_blank">
-                            <img src="pics/image.png" class="w-full h-48 object-cover" alt="Brain Tumor Classification">
-                            <div class="p-6">
-                                <h4 class="text-2xl font-bold text-white mb-2">Brain Tumor Classification</h4>
-                                <p class="text-slate-400 mb-4 text-sm">This project utilizes machine learning to classify brain tumors from MRI scans. It involves data preprocessing, model training, and performance evaluation, aiming to develop an accurate tumor detection classifier.</p>
-                                <div class="flex flex-wrap gap-2 mb-4">
-                                    <span class="tag text-sm font-semibold px-3 py-1 rounded-full">Deep Learning</span>
-                                    <span class="tag text-sm font-semibold px-3 py-1 rounded-full">CNN</span>
-                                    <span class="tag text-sm font-semibold px-3 py-1 rounded-full">Medical Imaging</span>
-                                </div>
-                                <div class="flex justify-end gap-4 mt-4">
-                                    <a href="https://github.com/Bilal-ahmad8/Quora-Insincere-Questions-Classification" target="_blank" class="text-indigo-400 hover:text-indigo-300">GitHub</a>
-                                </div>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="card rounded-lg overflow-hidden">
-                        <a href="https://github.com/Bilal-ahmad8/Quora-Insincere-Questions-Classification" target="_blank">
-                            <img src="pics/rubaitul-azad-8T_Hgvaz6xc-unsplash.jpg" class="w-full h-48 object-cover" alt="Quora Insincere Questions Classification">
-                            <div class="p-6">
-                                <h4 class="text-2xl font-bold text-white mb-2">Quora Insincere Questions Classification</h4>
-                                <p class="text-slate-400 mb-4 text-sm">This project focuses on identifying and filtering out insincere questions on Quora using machine learning techniques. It involves preprocessing a dataset of Quora questions and model training to maintain decency on platform.</p>
-                                <div class="flex flex-wrap gap-2 mb-4">
-                                    <span class="tag text-sm font-semibold px-3 py-1 rounded-full">NLP</span>
-                                    <span class="tag text-sm font-semibold px-3 py-1 rounded-full">Text Classification</span>
-                                </div>
-                                <div class="flex justify-end gap-4 mt-4">
-                                    <a href="https://github.com/Bilal-ahmad8/Quora-Insincere-Questions-Classification" target="_blank" class="text-indigo-400 hover:text-indigo-300">GitHub</a>
-                                </div>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="card rounded-lg overflow-hidden">
-                        <a href="https://github.com/Bilal-ahmad8/Australia-Rain-Predictions" target="_blank">
-                            <img src="pics/pexels-pixabay-209831.jpg" class="w-full h-48 object-cover" alt="Australia Rain Predictions">
-                            <div class="p-6">
-                                <h4 class="text-2xl font-bold text-white mb-2">Australia Rain Predictions</h4>
-                                <p class="text-slate-400 mb-4 text-sm">This project employs logistic regression to forecast daily rainfall in Australia, utilizing historical weather data to predict the likelihood of rain. The model achieves an 85% accuracy rate, identifying key weather patterns associated with rainfall.</p>
-                                <div class="flex flex-wrap gap-2 mb-4">
-                                    <span class="tag text-sm font-semibold px-3 py-1 rounded-full">Logistic Regression</span>
-                                    <span class="tag text-sm font-semibold px-3 py-1 rounded-full">Weather Forecasting</span>
-                                </div>
-                                <div class="flex justify-end gap-4 mt-4">
-                                    <a href="https://github.com/Bilal-ahmad8/Australia-Rain-Predictions" target="_blank" class="text-indigo-400 hover:text-indigo-300">GitHub</a>
-                                </div>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="card rounded-lg overflow-hidden">
-                        <a href="https://github.com/Bilal-ahmad8/House-Price-Predictions" target="_blank">
-                            <img src="pics/pexels-binyaminmellish-106399.jpg" class="w-full h-48 object-cover" alt="House Price Predictions">
-                            <div class="p-6">
-                                <h4 class="text-2xl font-bold text-white mb-2">House Price Predictions</h4>
-                                <p class="text-slate-400 mb-4 text-sm">This project employs machine learning techniques to predict house prices based on various features. It includes data preprocessing, model training, and evaluation steps, aiming to build an accurate predictive model using historical housing data. The repository features a Jupyter Notebook detailing the process.</p>
-                                <div class="flex flex-wrap gap-2 mb-4">
-                                    <span class="tag text-sm font-semibold px-3 py-1 rounded-full">Regression</span>
-                                    <span class="tag text-sm font-semibold px-3 py-1 rounded-full">Pandas</span>
-                                </div>
-                                <div class="flex justify-end gap-4 mt-4">
-                                    <a href="https://github.com/Bilal-ahmad8/House-Price-Predictions" target="_blank" class="text-indigo-400 hover:text-indigo-300">GitHub</a>
-                                </div>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="card rounded-lg overflow-hidden">
-                        <a href="https://github.com/Bilal-ahmad8/Rossman-Store-sales-Predictions" target="_blank">
-                            <img src="pics/grocery-store-2619380_1280.jpg" class="w-full h-48 object-cover" alt="Rossman Store Sales Predictions">
-                            <div class="p-6">
-                                <h4 class="text-2xl font-bold text-white mb-2">Rossman Store Sales Predictions</h4>
-                                <p class="text-slate-400 mb-4 text-sm">This project utilizes the XGBoost algorithm to forecast daily sales for Rossmann's 1,115 stores over a six-week period. By analyzing historical sales data alongside store-specific features such as promotions, holidays, and store types, the model assists managers in optimizing inventory management and staffing.</p>
-                                <div class="flex flex-wrap gap-2 mb-4">
-                                    <span class="tag text-sm font-semibold px-3 py-1 rounded-full">XGBoost</span>
-                                    <span class="tag text-sm font-semibold px-3 py-1 rounded-full">Time Series</span>
-                                </div>
-                                <div class="flex justify-end gap-4 mt-4">
-                                    <a href="https://github.com/Bilal-ahmad8/Rossman-Store-sales-Predictions" target="_blank" class="text-indigo-400 hover:text-indigo-300">GitHub</a>
-                                </div>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="card rounded-lg overflow-hidden">
-                        <a href="https://github.com/Bilal-ahmad8/House-Price-Predictions" target="_blank"> <img src="pics/png.jpg" class="w-full h-48 object-cover" alt="Rice MSC Classification">
-                            <div class="p-6">
-                                <h4 class="text-2xl font-bold text-white mb-2">Rice MSC Classification</h4>
-                                <p class="text-slate-400 mb-4 text-sm">This project classifies rice varieties using machine learning techniques applied to tabular data. The provided Jupyter notebook demonstrates data preprocessing, model training, and evaluation processes to predict rice types based on various features.</p>
-                                <div class="flex flex-wrap gap-2 mb-4">
-                                    <span class="tag text-sm font-semibold px-3 py-1 rounded-full">Classification</span>
-                                    <span class="tag text-sm font-semibold px-3 py-1 rounded-full">Tabular Data</span>
-                                </div>
-                                <div class="flex justify-end gap-4 mt-4">
-                                    <a href="https://github.com/Bilal-ahmad8/House-Price-Predictions" target="_blank" class="text-indigo-400 hover:text-indigo-300">GitHub</a>
-                                </div>
-                            </div>
-                        </a>
-                    </div>
-                </div>
-
-                <h3 class="text-3xl font-bold text-center mb-8 text-white mt-16">End-to-End Projects</h3>
-                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-
-                    <div class="card rounded-lg overflow-hidden">
-                        <a href="https://github.com/Bilal-ahmad8/networksecurity" target="_blank"> 
-                            <img src="pics/security.jpg" class="w-full h-48 object-cover" alt="Network Security">
-                            <div class="p-6">
-                                <h4 class="text-2xl font-bold text-white mb-2">Network Security Classification</h4>
-                                <p class="text-slate-400 mb-4 text-sm">This end-to-end data science project focuses on classifying network security data to identify potential threats. It involves data preprocessing, feature engineering, model training, and evaluation to develop an effective classification system.</p>
-                                <div class="flex flex-wrap gap-2 mb-4">
-                                    <span class="tag text-sm font-semibold px-3 py-1 rounded-full">Machine Learning</span>
-                                    <span class="tag text-sm font-semibold px-3 py-1 rounded-full">End-to-End</span>
-                                    <span class="tag text-sm font-semibold px-3 py-1 rounded-full">Cyber Security</span>
-                                </div>
-                                <div class="flex justify-end gap-4 mt-4">
-                                    <a href="https://github.com/Bilal-ahmad8/House-Price-Predictions" target="_blank" class="text-indigo-400 hover:text-indigo-300">GitHub</a>
-                                </div>
-                            </div>
-                        </a>
-                    </div>
-                   
-                    <div class="card rounded-lg overflow-hidden">
-                        <a href="https://github.com/Bilal-ahmad8/datascienceproject" target="_blank">
-                            <img src="pics/wine.jpg" class="w-full h-48 object-cover" alt="Wine Quality Prediction">
-                            <div class="p-6">
-                                <h4 class="text-2xl font-bold text-white mb-2">Wine Quality Prediction</h4>
-                                <p class="text-slate-400 mb-4 text-sm">This end-to-end data science project enhanced my skills in data processing, machine learning, and project organization. I gained hands-on experience in data ingestion, validation, transformation, and model evaluation, reinforcing theoretical knowledge with practical application. Organizing the project with structured components improved my project management abilities, emphasizing the importance of maintainable codebases. Overall, this project bridged the gap between academic learning and real-world data science applications.</p>
-                                <div class="flex flex-wrap gap-2 mb-4">
-                                    <span class="tag text-sm font-semibold px-3 py-1 rounded-full">Data Engineering</span>
-                                    <span class="tag text-sm font-semibold px-3 py-1 rounded-full">ML Pipelines</span>
-                                </div>
-                                <div class="flex justify-end gap-4 mt-4">
-                                    <a href="https://github.com/Bilal-ahmad8/datascienceproject" target="_blank" class="text-indigo-400 hover:text-indigo-300">GitHub</a>
-                                </div>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="card rounded-lg overflow-hidden">
-                        <img src="pics/soon.png" class="w-full h-48 object-cover" alt="Working on something new">
-                        <div class="p-6">
-                            <h4 class="text-2xl font-bold text-white mb-2">Working...</h4>
-                            <p class="text-slate-400 mb-4 text-sm">Stay tuned for an exciting new End-to-End project!</p>
-                            <div class="flex justify-end gap-4 mt-4">
-                                <span class="text-slate-500">Coming Soon</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <h3 class="text-3xl font-bold text-center mb-8 text-white mt-16">AI Projects</h3>
-                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <div class="card rounded-lg overflow-hidden">
-                        <a href="https://github.com/Bilal-ahmad8/AgenticRAG" target="_blank">
-                            <img src="pics/Exploring-Advanced-RAG-Techniques-for-AI.jpg" class="w-full h-48 object-cover" alt="Advance RAG (Agentic)">
-                            <div class="p-6">
-                                <h4 class="text-2xl font-bold text-white mb-2">Agentic RAG</h4>
-                                <p class="text-slate-400 mb-4 text-sm">This project develops an advanced Agentic RAG system that responds to user-initiated queries by retrieving information from various sources, including PDFs, websites, and internet searches. It combines retrieval systems with agent-based decision-making, enabling large language models to access real-time data and enhance response accuracy.</p>
-                                <div class="flex flex-wrap gap-2 mb-4">
-                                    <span class="tag text-sm font-semibold px-3 py-1 rounded-full">LangChain</span>
-                                    <span class="tag text-sm font-semibold px-3 py-1 rounded-full">RAG</span>
-                                    <span class="tag text-sm font-semibold px-3 py-1 rounded-full">AI Agents</span>
-                                    <span class="tag text-sm font-semibold px-3 py-1 rounded-full">LLMs</span>
-                                    <span class="tag text-sm font-semibold px-3 py-1 rounded-full">Agno</span>
-                                </div>
-                                <div class="flex justify-end gap-4 mt-4">
-                                    <a href="https://github.com/Bilal-ahmad8/datascienceproject" target="_blank" class="text-indigo-400 hover:text-indigo-300">GitHub</a>
-                                </div>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="card rounded-lg overflow-hidden">
-                        <img src="pics/soon.png" class="w-full h-48 object-cover" alt="Working on something new">
-                        <div class="p-6">
-                            <h4 class="text-2xl font-bold text-white mb-2">Working...</h4>
-                            <p class="text-slate-400 mb-4 text-sm">An innovative AI project is currently under development!</p>
-                            <div class="flex justify-end gap-4 mt-4">
-                                <span class="text-slate-500">Coming Soon</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-
-        <section id="experience" class="py-20">
-            <div class="container mx-auto px-6">
-                <h2 class="text-4xl font-bold text-center mb-12 text-white">Work Experience</h2>
-                <div class="max-w-3xl mx-auto">
-                    <div class="relative border-l-2 border-indigo-500 pl-10">
-                        <div class="mb-12">
-                            <div class="absolute w-4 h-4 bg-indigo-500 rounded-full -left-2 mt-1.5"></div>
-                            <p class="text-sm text-indigo-400">January 2024 - Feburary 2024</p>
-                            <h3 class="text-2xl font-bold text-white mt-1">Machine Learning Intern</h3>
-                            <p class="text-lg text-slate-300 mb-2">Atharvo</p>
-                            <p class="text-slate-400">•	Predictive Model Development: Implemented SVM and Random Forest algorithms on healthcare datasets, achieving 92% accuracy in patient outcome predictions</p>
-                            <p class="text-slate-400">•	Data Preprocessing: Engineered automated pipelines using Scikit-Learn to handle missing data and outliers, reducing preprocessing time by 50%</p>
-                       
-                        </div>
-                        <div class="mb-12">
-                            <div class="absolute w-4 h-4 bg-indigo-500 rounded-full -left-2 mt-1.5"></div>
-                            <p class="text-sm text-indigo-400">June 2023 - July 2023</p>
-                            <h3 class="text-2xl font-bold text-white mt-1">Data Analyst Intern</h3>
-                            <p class="text-lg text-slate-300 mb-2">Abhyaz</p>
-                            <p class="text-slate-400">• Data Pipeline Optimization: Designed and deployed a user-friendly data collection form, reducing client onboarding time by 40%</p>
-                            <p class="text-slate-400">•	Data Integrity Enhancement: Cleaned and validated 10,000+ records in existing spreadsheets, improving dataset accuracy by 25% for downstream analysis</p>
-                            <p class="text-slate-400">•	Process Efficiency: Streamlined data management workflows using Python scripts, cutting manual entry tasks by 30%.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="contact" class="py-20 bg-black/20">
-            <div class="container mx-auto px-6">
-                <h2 class="text-4xl font-bold text-center mb-4 text-white">Get In Touch</h2>
-                <p class="text-lg text-slate-400 text-center max-w-2xl mx-auto mb-12">
-                    I'm currently open to new opportunities and collaborations. Feel free to reach out if you have a project in mind or just want to connect!
-                </p>
-                <div class="max-w-xl mx-auto mb-8 flex justify-center space-x-6">
-                    <a href="https://github.com/Bilal-ahmad8" target="_blank" class="text-slate-300 hover:text-indigo-400 transition-colors flex items-center text-lg">
-                        <i class="fab fa-github text-2xl mr-2"></i> GitHub
-                    </a>
-                    <a href="https://www.linkedin.com/in/bilal-ahmad-1a1146262/" target="_blank" class="text-slate-300 hover:text-indigo-400 transition-colors flex items-center text-lg">
-                        <i class="fab fa-linkedin text-2xl mr-2"></i> LinkedIn
-                    </a>
-                    <a href="mailto:lt.bilalahmad@gmail.com" class="text-slate-300 hover:text-indigo-400 transition-colors flex items-center text-lg">
-                        <i class="fas fa-envelope text-2xl mr-2"></i> Email
-                    </a>
-                </div>
-                <div class="max-w-xl mx-auto">
-                    <form id="contactForm" class="space-y-6">
-                        <input type="text" id="name" placeholder="Your Name" class="w-full p-4 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 text-white" required>
-                        <input type="email" id="email" placeholder="Your Email" class="w-full p-4 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 text-white" required>
-                        <textarea id="message" placeholder="Your Message" rows="5" class="w-full p-4 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 text-white" required></textarea>
-                        <button type="submit" class="w-full py-4 px-6 bg-indigo-600 text-white font-bold rounded-lg hover:bg-indigo-700 transition-colors">Send Message</button>
-                    </form>
-                    <p class="text-center text-slate-500 text-sm mt-4">Clicking "Send Message" will open your default email client.</p>
-                </div>
-            </div>
-        </section>
-
-        <footer class="bg-gray-900 py-8">
-            <div class="container mx-auto px-6 text-center text-slate-400">
-                <div class="flex justify-center space-x-6 mb-4">
-                    <a href="https://github.com/Bilal-ahmad8" target="_blank" class="hover:text-white">GitHub</a>
-                    <a href="https://www.linkedin.com/in/bilal-ahmad-1a1146262/" target="_blank" class="hover:text-white">LinkedIn</a>
-                </div>
-                <p>&copy; 2025 Bilal Ahmad. All Rights Reserved.</p>
-            </div>
-        </footer>
+      <!-- Mobile menu button -->
+      <button id="mobileMenuBtn" class="md:hidden rounded-lg border border-white/10 p-2 text-zinc-300 hover:text-white" aria-label="Toggle Menu">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
     </div>
 
-    <script>
-        // Three.js background animation
-        let scene, camera, renderer, stars;
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-white/[0.06] bg-[#09090b]/95 px-6 py-4 space-y-3 text-sm">
+      <a href="#experience" class="block text-zinc-300 hover:text-white">Experience</a>
+      <a href="#projects" class="block text-zinc-300 hover:text-white">Projects</a>
+      <a href="#skills" class="block text-zinc-300 hover:text-white">Stack</a>
+      <a href="#education" class="block text-zinc-300 hover:text-white">Education</a>
+      <a href="#contact" class="block text-zinc-300 hover:text-white">Contact</a>
+      <a
+        href="https://drive.google.com/file/d/1zZzJfKgwylbwbCSqOUieK9Z7iamzCwwT/view?usp=sharing"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 rounded-lg bg-white text-zinc-950 px-3.5 py-2 text-xs font-semibold"
+      >
+        Download Resume ↗
+      </a>
+    </div>
+  </header>
 
-        function init() {
-            const canvas = document.querySelector('#hero-canvas');
-            if (!canvas) {
-                console.error("Hero canvas not found!");
-                return;
-            }
+  <main class="relative z-10 mx-auto max-w-6xl px-6">
 
-            scene = new THREE.Scene();
-            camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 1, 1000);
-            camera.position.z = 1;
-            camera.rotation.x = Math.PI / 2;
+    <!-- ==================== HERO ==================== -->
+    <section id="home" class="pt-20 pb-16 md:pt-28 md:pb-24">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 font-mono text-xs text-emerald-300 mb-6">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+          </span>
+          Open to AI / ML Engineer roles &bull; Lucknow, India (Remote / Hybrid)
+        </div>
 
-            renderer = new THREE.WebGLRenderer({
-                canvas: canvas,
-                alpha: true
-            });
-            renderer.setSize(window.innerWidth, window.innerHeight);
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-[1.08]">
+          AI Engineer building production
+          <span class="bg-gradient-to-r from-sky-400 via-indigo-300 to-zinc-100 bg-clip-text text-transparent">
+            retrieval, ranking &amp; agent systems.
+          </span>
+        </h1>
 
-            const starGeo = new THREE.BufferGeometry();
-            const starCount = 6000;
-            const positions = new Float32Array(starCount * 3);
-            for(let i=0; i<starCount*3; i++) {
-                positions[i] = (Math.random() - 0.5) * 1000;
-            }
-            starGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        <p class="mt-6 text-base sm:text-lg leading-relaxed text-zinc-400 max-w-2xl">
+          I'm <span class="text-zinc-100 font-medium">Bilal Ahmad Beg</span>. I architect and ship end-to-end LLM applications, hybrid vector search, and deterministic ranking pipelines that hold up under real traffic and tight inference budgets—from async Python APIs and offline evals to Docker and Azure deployments.
+        </p>
 
-            let starMaterial = new THREE.PointsMaterial({
-                color: 0xaaaaaa,
-                size: 0.7
-            });
+        <div class="mt-8 flex flex-wrap items-center gap-3.5">
+          <a href="#projects" class="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-zinc-950 hover:bg-zinc-200 transition-colors">
+            View Projects
+          </a>
+          <a href="#contact" class="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.03] px-5 py-2.5 text-sm font-medium text-zinc-200 hover:bg-white/[0.07] hover:border-white/25 transition-colors">
+            Get in Touch
+          </a>
+          <div class="flex items-center gap-2 pl-1">
+            <a href="https://github.com/Bilal-ahmad8" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/[0.02] text-zinc-400 hover:text-white hover:border-white/25 transition-colors">
+              <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/bilal-ahmad-1a1146262/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/[0.02] text-zinc-400 hover:text-white hover:border-white/25 transition-colors">
+              <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a href="mailto:lt.bilalahmad@gmail.com" aria-label="Email" class="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/[0.02] text-zinc-400 hover:text-white hover:border-white/25 transition-colors">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
 
-            stars = new THREE.Points(starGeo, starMaterial);
-            scene.add(stars);
+      <!-- Production Impact Metrics -->
+      <div class="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4 reveal">
+        <div class="bento-card rounded-xl p-5">
+          <div class="font-mono text-2xl sm:text-3xl font-bold text-white">10k+</div>
+          <div class="mt-1 text-xs text-zinc-400">Users on live AI job &amp; ranking platform</div>
+        </div>
+        <div class="bento-card rounded-xl p-5">
+          <div class="font-mono text-2xl sm:text-3xl font-bold text-sky-400">~3 ms</div>
+          <div class="mt-1 text-xs text-zinc-400">CPU reranking latency for 200 candidate jobs</div>
+        </div>
+        <div class="bento-card rounded-xl p-5">
+          <div class="font-mono text-2xl sm:text-3xl font-bold text-emerald-400">~20x</div>
+          <div class="mt-1 text-xs text-zinc-400">Smaller vector footprint, $0 per-match LLM spend</div>
+        </div>
+        <div class="bento-card rounded-xl p-5">
+          <div class="font-mono text-2xl sm:text-3xl font-bold text-indigo-300">200+</div>
+          <div class="mt-1 text-xs text-zinc-400">Job sources ingested via 88 custom adapters</div>
+        </div>
+      </div>
+    </section>
 
-            animate();
+    <!-- ==================== EXPERIENCE ==================== -->
+    <section id="experience" class="py-16 border-t border-white/[0.06]">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-10 reveal">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-sky-400">Experience</p>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-white">Production Systems &amp; Roles</h2>
+        </div>
+        <p class="text-sm text-zinc-400 max-w-md">
+          Focused on shipping reliable AI infrastructure, cutting inference costs, and owning delivery end to end.
+        </p>
+      </div>
+
+      <div class="space-y-5">
+
+        <!-- Edubuk -->
+        <article class="bento-card rounded-2xl p-6 sm:p-7 reveal">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-white/[0.06]">
+            <div>
+              <h3 class="text-lg sm:text-xl font-bold text-white">AI Engineer <span class="text-zinc-500 font-normal">&bull;</span> <span class="text-sky-400 font-semibold">Edubuk</span></h3>
+              <p class="text-xs sm:text-sm text-zinc-400 mt-0.5">Sole engineer owning recommendation, ranking, job ingestion, and recruiter AI systems (10k+ users).</p>
+            </div>
+            <span class="font-mono text-xs text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full self-start sm:self-center">
+              Sep 2026 &ndash; Present
+            </span>
+          </div>
+
+          <div class="mt-5 grid md:grid-cols-3 gap-5 text-sm text-zinc-300">
+            <div>
+              <h4 class="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-2">Recommendation &amp; Matching</h4>
+              <ul class="space-y-2 text-zinc-400 text-[13.5px] leading-relaxed">
+                <li>&bull; Replaced 5-section embeddings &amp; per-match GPT-4o calls with a single 768-d embedding + deterministic scoring (~20x smaller vectors, zero per-match LLM spend).</li>
+                <li>&bull; Built hybrid retrieval (FastAPI, Qdrant, Redis) combining dense, sparse, geo, and behavioral signals to rerank 200 jobs in ~3 ms CPU time.</li>
+                <li>&bull; Added taxonomy/fuzzy normalization and an offline nDCG evaluation gate to catch ranking regressions pre-release.</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-2">Applicant Ranking &amp; AI Interviews</h4>
+              <ul class="space-y-2 text-zinc-400 text-[13.5px] leading-relaxed">
+                <li>&bull; Designed a deterministic, PII-free first-pass scoring layer reserving cross-encoder rerankers and LLMs for quote-verified screening.</li>
+                <li>&bull; Shipped content-only AI interviews, blind shortlists, and counterfactual fairness checks gated by subscription tiers &amp; credits.</li>
+                <li>&bull; Built the React/TypeScript recruiter portal for job posting, applicant pipelines, and candidate review.</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-2">Ingestion &amp; Reliability</h4>
+              <ul class="space-y-2 text-zinc-400 text-[13.5px] leading-relaxed">
+                <li>&bull; Engineered ingestion across 200+ sources with 88 custom adapters and 3-layer deduplication (URL canonicalization, hashing, fuzzy matching).</li>
+                <li>&bull; Added multi-provider LLM fallback, circuit breakers, Redis caching, and Azure Container Apps CI/CD with 300+ tests.</li>
+                <li>&bull; Built an automated job-to-9:16 video reel pipeline with validation and fail-safe dispatch.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="pill">FastAPI</span>
+            <span class="pill">Qdrant</span>
+            <span class="pill">Redis</span>
+            <span class="pill">Azure Container Apps</span>
+            <span class="pill">React / TypeScript</span>
+            <span class="pill">Docker</span>
+            <span class="pill">nDCG Evals</span>
+          </div>
+        </article>
+
+        <!-- Freelance -->
+        <article class="bento-card rounded-2xl p-6 sm:p-7 reveal">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-white/[0.06]">
+            <div>
+              <h3 class="text-lg sm:text-xl font-bold text-white">AI Engineer &amp; Agent Developer <span class="text-zinc-500 font-normal">&bull;</span> <span class="text-indigo-300 font-semibold">Freelance</span></h3>
+              <p class="text-xs sm:text-sm text-zinc-400 mt-0.5">Production LLM agents, hybrid RAG services, and async extraction pipelines for SMB and B2B clients.</p>
+            </div>
+            <span class="font-mono text-xs text-zinc-300 bg-white/[0.04] border border-white/10 px-2.5 py-1 rounded-full self-start sm:self-center">
+              Nov 2025 &ndash; Aug 2026
+            </span>
+          </div>
+
+          <ul class="mt-4 space-y-3 text-sm text-zinc-400 leading-relaxed">
+            <li>
+              <strong class="text-zinc-100">WhatsApp Real Estate Lead Agent:</strong> Built a stateful multi-turn agent using LangGraph, Redis session persistence/expiry, and FastAPI/Docker to qualify property leads, log structured records to Google Sheets, and route hot prospects to brokers—using model routing and response caching to cut API spend.
+            </li>
+            <li>
+              <strong class="text-zinc-100">Internal Knowledge-Base RAG Assistant:</strong> Shipped a document Q&amp;A service over client SOPs and PDF contracts using semantic chunking, Qdrant hybrid search (dense + BM25), cross-encoder reranking, strict citation guardrails, and an LLM-as-a-judge evaluation suite.
+            </li>
+            <li>
+              <strong class="text-zinc-100">Async Document Extraction Pipeline:</strong> Engineered an async Python service (FastAPI, <code class="font-mono text-xs text-zinc-300">asyncio</code>, <code class="font-mono text-xs text-zinc-300">httpx</code>, Pydantic) to extract structured data from invoices and intake forms with multi-provider fallback (OpenAI / Claude / Gemini) and prompt caching.
+            </li>
+          </ul>
+        </article>
+
+        <!-- Earlier Roles Compact Grid -->
+        <div class="grid md:grid-cols-3 gap-5 reveal">
+          <article class="bento-card rounded-2xl p-5">
+            <div class="font-mono text-xs text-zinc-500">Jul 2026 &ndash; Aug 2026</div>
+            <h3 class="mt-1 text-base font-bold text-white">Data Analytics &amp; Science Trainer (Part-Time)</h3>
+            <p class="text-xs text-sky-400 mb-3">Technoglobe, Lucknow</p>
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              Taught part-time cohorts of students and working professionals in Python, SQL, data analysis, and end-to-end applied ML workflows with hands-on capstone reviews.
+            </p>
+          </article>
+
+          <article class="bento-card rounded-2xl p-5">
+            <div class="font-mono text-xs text-zinc-500">Jan 2024 &ndash; Feb 2024</div>
+            <h3 class="mt-1 text-base font-bold text-white">Machine Learning Intern</h3>
+            <p class="text-xs text-sky-400 mb-3">Atharvo, Bangalore (Remote)</p>
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              Trained Random Forest and SVM models for healthcare patient-outcome prediction (92% test accuracy) and automated Scikit-Learn preprocessing pipelines.
+            </p>
+          </article>
+
+          <article class="bento-card rounded-2xl p-5">
+            <div class="font-mono text-xs text-zinc-500">Jun 2023 &ndash; Jul 2023</div>
+            <h3 class="mt-1 text-base font-bold text-white">Data Analyst Intern</h3>
+            <p class="text-xs text-sky-400 mb-3">Abhyaz, Chennai (Remote)</p>
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              Cleaned and validated 10,000+ records via Python scripts (30% less manual effort, ~25% higher accuracy) and streamlined onboarding forms to cut processing time by 40%.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PROJECTS ==================== -->
+    <section id="projects" class="py-16 border-t border-white/[0.06]">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-sky-400">Selected Work</p>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-white">Featured Projects</h2>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap gap-2" id="projectFilters">
+          <button data-filter="all" class="filter-btn active rounded-full border border-white/15 px-3.5 py-1.5 font-mono text-xs transition-colors">All</button>
+          <button data-filter="ai" class="filter-btn rounded-full border border-white/15 px-3.5 py-1.5 font-mono text-xs text-zinc-400 hover:text-white transition-colors">AI &amp; SaaS</button>
+          <button data-filter="ml" class="filter-btn rounded-full border border-white/15 px-3.5 py-1.5 font-mono text-xs text-zinc-400 hover:text-white transition-colors">ML &amp; MLOps</button>
+        </div>
+      </div>
+
+      <!-- Flagship 4 Projects -->
+      <div class="grid md:grid-cols-2 gap-5" id="projectGrid">
+
+        <!-- FeedbackGenie -->
+        <article data-category="ai" class="project-item bento-card rounded-2xl p-6 flex flex-col justify-between reveal">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 rounded-full">Live SaaS &bull; May–Jun 2026</span>
+              <a href="https://feedbackgenie.in" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-sky-400 hover:text-sky-300">feedbackgenie.in ↗</a>
+            </div>
+            <h3 class="text-xl font-bold text-white">FeedbackGenie</h3>
+            <p class="mt-2.5 text-sm text-zinc-400 leading-relaxed">
+              Multi-tenant QR-code customer feedback SaaS built with strict tenant isolation via PostgreSQL Row-Level Security (RLS) on Supabase. Includes a cost-controlled LLM pipeline for sentiment analysis, abuse/spam filtering, executive summaries, real-time merchant dashboards, and Razorpay billing.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/[0.06] flex flex-wrap gap-2">
+            <span class="pill">Next.js</span>
+            <span class="pill">Supabase</span>
+            <span class="pill">PostgreSQL RLS</span>
+            <span class="pill">LLMs</span>
+            <span class="pill">Razorpay</span>
+          </div>
+        </article>
+
+        <!-- AutoCV -->
+        <article data-category="ai" class="project-item bento-card rounded-2xl p-6 flex flex-col justify-between reveal">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs text-sky-300 bg-sky-500/10 border border-sky-500/20 px-2.5 py-0.5 rounded-full">Multi-Agent &bull; Jun–Jul 2025</span>
+              <div class="flex items-center gap-3 font-mono text-xs">
+                <a href="https://github.com/Bilal-ahmad8/AutoCV/blob/main/demo.mp4" target="_blank" rel="noopener noreferrer" class="text-zinc-400 hover:text-white">Demo ↗</a>
+                <a href="https://github.com/Bilal-ahmad8/AutoCV" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300">GitHub ↗</a>
+              </div>
+            </div>
+            <h3 class="text-xl font-bold text-white">AutoCV: Multi-Agent Job Matcher</h3>
+            <p class="mt-2.5 text-sm text-zinc-400 leading-relaxed">
+              LangGraph multi-agent workflow orchestrating PDF resume parsing, structured candidate profiling, live job matching via the Adzuna API, and section-level rewriting. Uses a deterministic Jinja2-to-LaTeX compiler and structured-output validation to output grounded, single-page ATS-safe PDFs.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/[0.06] flex flex-wrap gap-2">
+            <span class="pill">LangGraph</span>
+            <span class="pill">LangChain</span>
+            <span class="pill">Python</span>
+            <span class="pill">LaTeX</span>
+            <span class="pill">Jinja2</span>
+          </div>
+        </article>
+
+        <!-- Real-Time CPU Anomaly Detection -->
+        <article data-category="ml" class="project-item bento-card rounded-2xl p-6 flex flex-col justify-between reveal">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs text-indigo-300 bg-indigo-500/10 border border-indigo-500/20 px-2.5 py-0.5 rounded-full">MLOps &bull; Jul 2025</span>
+              <a href="https://github.com/Bilal-ahmad8/Advanced-Monitoring-System" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-sky-400 hover:text-sky-300">GitHub ↗</a>
+            </div>
+            <h3 class="text-xl font-bold text-white">Real-Time CPU Anomaly Detection</h3>
+            <p class="mt-2.5 text-sm text-zinc-400 leading-relaxed">
+              Unsupervised PyTorch LSTM Autoencoder trained on live host CPU telemetry scraped via Windows Exporter and Prometheus. Containerized with Docker Compose alongside Pushgateway and Grafana for continuous scoring, with MLflow experiment tracking and Optuna hyperparameter search.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/[0.06] flex flex-wrap gap-2">
+            <span class="pill">PyTorch</span>
+            <span class="pill">Prometheus</span>
+            <span class="pill">Grafana</span>
+            <span class="pill">MLflow</span>
+            <span class="pill">Optuna</span>
+            <span class="pill">Docker</span>
+          </div>
+        </article>
+
+        <!-- Agentic RAG -->
+        <article data-category="ai" class="project-item bento-card rounded-2xl p-6 flex flex-col justify-between reveal">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs text-zinc-300 bg-white/[0.04] border border-white/10 px-2.5 py-0.5 rounded-full">Agentic RAG &bull; 2025</span>
+              <a href="https://github.com/Bilal-ahmad8/AgenticRAG" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-sky-400 hover:text-sky-300">GitHub ↗</a>
+            </div>
+            <h3 class="text-xl font-bold text-white">Agentic RAG System</h3>
+            <p class="mt-2.5 text-sm text-zinc-400 leading-relaxed">
+              Multi-source retrieval system combining vector search with agentic routing across PDFs, websites, and live web search. Dynamically decides when to query local documents vs. external search to reduce hallucinations and improve answer accuracy.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/[0.06] flex flex-wrap gap-2">
+            <span class="pill">LangChain</span>
+            <span class="pill">Agno</span>
+            <span class="pill">RAG</span>
+            <span class="pill">Tool Calling</span>
+          </div>
+        </article>
+
+        <!-- Compact ML Archive Cards -->
+        <article data-category="ml" class="project-item bento-card rounded-2xl p-5 flex flex-col justify-between reveal">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="text-base font-bold text-white">Brain Tumor Classification (CNN)</h3>
+              <a href="https://github.com/Bilal-ahmad8/Brain-Tumor-Classification" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-sky-400 hover:text-sky-300">GitHub ↗</a>
+            </div>
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              Deep learning MRI image classifier using transfer learning and convolutional neural networks for multi-class tumor detection.
+            </p>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            <span class="pill">CNN</span>
+            <span class="pill">Transfer Learning</span>
+            <span class="pill">Computer Vision</span>
+          </div>
+        </article>
+
+        <article data-category="ml" class="project-item bento-card rounded-2xl p-5 flex flex-col justify-between reveal">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="text-base font-bold text-white">Quora Insincere Questions (NLP)</h3>
+              <a href="https://github.com/Bilal-ahmad8/Quora-Insincere-Questions-Classification" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-sky-400 hover:text-sky-300">GitHub ↗</a>
+            </div>
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              Bidirectional LSTM text classifier with Word2Vec embeddings and NLTK preprocessing to flag toxic or insincere forum questions.
+            </p>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            <span class="pill">Bi-LSTM</span>
+            <span class="pill">Word2Vec</span>
+            <span class="pill">NLP</span>
+          </div>
+        </article>
+
+        <article data-category="ml" class="project-item bento-card rounded-2xl p-5 flex flex-col justify-between reveal">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="text-base font-bold text-white">Network Security Threat Classifier</h3>
+              <a href="https://github.com/Bilal-ahmad8/networksecurity" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-sky-400 hover:text-sky-300">GitHub ↗</a>
+            </div>
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              Modular end-to-end ML pipeline with data ingestion, schema validation, transformation, and automated model evaluation for phishing/threat detection.
+            </p>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            <span class="pill">End-to-End ML</span>
+            <span class="pill">Scikit-Learn</span>
+            <span class="pill">Pipelines</span>
+          </div>
+        </article>
+
+        <article data-category="ml" class="project-item bento-card rounded-2xl p-5 flex flex-col justify-between reveal">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="text-base font-bold text-white">Rossmann Store Sales Forecasting</h3>
+              <a href="https://github.com/Bilal-ahmad8/Rossman-Store-sales-Predictions" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-sky-400 hover:text-sky-300">GitHub ↗</a>
+            </div>
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              XGBoost time-series forecasting across 1,115 retail stores incorporating promotions, holidays, and store-level seasonality.
+            </p>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            <span class="pill">XGBoost</span>
+            <span class="pill">Time-Series</span>
+            <span class="pill">Feature Engineering</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ==================== TECHNICAL STACK ==================== -->
+    <section id="skills" class="py-16 border-t border-white/[0.06]">
+      <div class="mb-10 reveal">
+        <p class="font-mono text-xs uppercase tracking-widest text-sky-400">Capabilities</p>
+        <h2 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-white">Technical Stack</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 reveal">
+        <div class="bento-card rounded-2xl p-5">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-sky-400 mb-3">GenAI &amp; Agentic AI</h3>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="pill">LLMs</span>
+            <span class="pill">RAG</span>
+            <span class="pill">Multi-Agent Systems</span>
+            <span class="pill">LangGraph</span>
+            <span class="pill">LangChain</span>
+            <span class="pill">MCP</span>
+            <span class="pill">Tool Calling</span>
+            <span class="pill">Prompt Caching</span>
+            <span class="pill">Model Routing</span>
+            <span class="pill">Guardrails</span>
+            <span class="pill">PII Redaction</span>
+          </div>
+        </div>
+
+        <div class="bento-card rounded-2xl p-5">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-sky-400 mb-3">Search &amp; Retrieval</h3>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="pill">Qdrant</span>
+            <span class="pill">Elasticsearch</span>
+            <span class="pill">PGVector</span>
+            <span class="pill">Hybrid Search (Dense + BM25)</span>
+            <span class="pill">RRF</span>
+            <span class="pill">Cross-Encoder Reranking</span>
+            <span class="pill">Semantic Chunking</span>
+            <span class="pill">Vector Quantization</span>
+            <span class="pill">RecSys</span>
+          </div>
+        </div>
+
+        <div class="bento-card rounded-2xl p-5">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-sky-400 mb-3">Model APIs &amp; Evals</h3>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="pill">OpenAI API</span>
+            <span class="pill">Anthropic Claude</span>
+            <span class="pill">Azure OpenAI</span>
+            <span class="pill">Google Gemini</span>
+            <span class="pill">AWS Bedrock</span>
+            <span class="pill">LLM-as-a-Judge</span>
+            <span class="pill">Offline nDCG / Recall</span>
+            <span class="pill">Hallucination Mitigation</span>
+          </div>
+        </div>
+
+        <div class="bento-card rounded-2xl p-5">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-sky-400 mb-3">Languages &amp; Backend</h3>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="pill">Python (asyncio, httpx, Pydantic)</span>
+            <span class="pill">SQL</span>
+            <span class="pill">TypeScript</span>
+            <span class="pill">FastAPI</span>
+            <span class="pill">Node.js</span>
+            <span class="pill">React / Next.js</span>
+            <span class="pill">Redis</span>
+            <span class="pill">PostgreSQL</span>
+            <span class="pill">Supabase</span>
+            <span class="pill">MongoDB</span>
+          </div>
+        </div>
+
+        <div class="bento-card rounded-2xl p-5">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-sky-400 mb-3">ML &amp; Data Science</h3>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="pill">PyTorch</span>
+            <span class="pill">Scikit-Learn</span>
+            <span class="pill">XGBoost</span>
+            <span class="pill">LightGBM</span>
+            <span class="pill">Keras</span>
+            <span class="pill">Optuna</span>
+            <span class="pill">NLP</span>
+            <span class="pill">Anomaly Detection</span>
+            <span class="pill">Time-Series</span>
+          </div>
+        </div>
+
+        <div class="bento-card rounded-2xl p-5">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-sky-400 mb-3">MLOps, Cloud &amp; Ingestion</h3>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="pill">Docker</span>
+            <span class="pill">Azure Container Apps</span>
+            <span class="pill">GitHub Actions</span>
+            <span class="pill">MLflow</span>
+            <span class="pill">DVC</span>
+            <span class="pill">Prometheus</span>
+            <span class="pill">Grafana</span>
+            <span class="pill">LangSmith</span>
+            <span class="pill">Apache Airflow</span>
+            <span class="pill">Playwright / Scrapy</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EDUCATION & CERTIFICATIONS ==================== -->
+    <section id="education" class="py-16 border-t border-white/[0.06]">
+      <div class="grid md:grid-cols-2 gap-5 reveal">
+        <div class="bento-card rounded-2xl p-6">
+          <p class="font-mono text-xs uppercase tracking-widest text-sky-400 mb-3">Education</p>
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-bold text-white">Bachelor of Commerce (B.Com)</h3>
+              <p class="text-sm text-zinc-400 mt-0.5">University of Lucknow</p>
+            </div>
+            <span class="font-mono text-xs text-zinc-500">2022 &ndash; 2025</span>
+          </div>
+          <p class="mt-4 text-xs text-zinc-400 leading-relaxed">
+            Self-taught AI/ML engineering alongside undergraduate studies—bridging analytical fundamentals with production software, MLOps, and distributed LLM systems.
+          </p>
+        </div>
+
+        <div class="bento-card rounded-2xl p-6">
+          <p class="font-mono text-xs uppercase tracking-widest text-sky-400 mb-3">Certifications</p>
+          <ul class="space-y-2.5 text-sm text-zinc-300">
+            <li class="flex items-center justify-between gap-2">
+              <span>MLOps Bootcamp &mdash; Krish Naik</span>
+              <span class="font-mono text-xs text-zinc-500">Udemy, 2025</span>
+            </li>
+            <li class="flex items-center justify-between gap-2">
+              <span>IBM Data Analyst Professional</span>
+              <span class="font-mono text-xs text-zinc-500">Coursera</span>
+            </li>
+            <li class="flex items-center justify-between gap-2">
+              <span>IBM Machine Learning with Python</span>
+              <span class="font-mono text-xs text-zinc-500">Cognitive Class</span>
+            </li>
+            <li class="flex items-center justify-between gap-2">
+              <span>Neural Networks &amp; Deep Learning</span>
+              <span class="font-mono text-xs text-zinc-500">Great Learning</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT ==================== -->
+    <section id="contact" class="py-16 border-t border-white/[0.06]">
+      <div class="bento-card rounded-2xl p-6 sm:p-10 reveal">
+        <div class="grid md:grid-cols-2 gap-10 items-start">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-sky-400">Contact</p>
+            <h2 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-white">Let's build something that ships.</h2>
+            <p class="mt-3 text-sm text-zinc-400 leading-relaxed">
+              Hiring for an AI Engineer, ML Engineer, or Applied AI role—or need help shipping a retrieval or agent pipeline? Drop a message or copy my email directly.
+            </p>
+
+            <div class="mt-6 space-y-3">
+              <div class="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3">
+                <span class="font-mono text-xs sm:text-sm text-zinc-200">lt.bilalahmad@gmail.com</span>
+                <button id="copyEmailBtn" class="font-mono text-xs text-sky-400 hover:text-sky-300 transition-colors">
+                  Copy
+                </button>
+              </div>
+              <div class="flex flex-wrap gap-3 text-xs font-mono text-zinc-400 pt-1">
+                <a href="https://github.com/Bilal-ahmad8" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub ↗</a>
+                <span>&bull;</span>
+                <a href="https://www.linkedin.com/in/bilal-ahmad-1a1146262/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">LinkedIn ↗</a>
+                <span>&bull;</span>
+                <a href="tel:+917307807010" class="hover:text-white transition-colors">+91 7307807010</a>
+              </div>
+            </div>
+          </div>
+
+          <form id="contactForm" class="space-y-3.5">
+            <div>
+              <input type="text" id="name" placeholder="Your name" required class="w-full rounded-lg border border-white/10 bg-white/[0.03] px-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-sky-400/60 focus:outline-none transition-colors" />
+            </div>
+            <div>
+              <input type="email" id="email" placeholder="Your email" required class="w-full rounded-lg border border-white/10 bg-white/[0.03] px-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-sky-400/60 focus:outline-none transition-colors" />
+            </div>
+            <div>
+              <textarea id="message" rows="4" placeholder="Role details, project scope, or a quick hello..." required class="w-full rounded-lg border border-white/10 bg-white/[0.03] px-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-sky-400/60 focus:outline-none transition-colors"></textarea>
+            </div>
+            <button type="submit" class="w-full rounded-lg bg-white py-2.5 text-sm font-semibold text-zinc-950 hover:bg-zinc-200 transition-colors">
+              Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-white/[0.06] py-8 mt-8">
+    <div class="mx-auto max-w-6xl px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500 font-mono">
+      <p>&copy; 2026 Bilal Ahmad Beg. All rights reserved.</p>
+      <p>Lucknow, India</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Subtle mouse spotlight on bento cards
+    document.querySelectorAll('.bento-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
         }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-        function animate() {
-            stars.rotation.y += 0.0002;
-            renderer.render(scene, camera);
-            requestAnimationFrame(animate);
-        }
-
-        function onWindowResize() {
-            camera.aspect = window.innerWidth / window.innerHeight;
-            camera.updateProjectionMatrix();
-            renderer.setSize(window.innerWidth, window.innerHeight);
-        }
-
-        window.addEventListener('resize', onWindowResize, false);
-
-        document.addEventListener('DOMContentLoaded', init);
-       
-
-        // Mailto contact form submission
-        document.getElementById('contactForm').addEventListener('submit', function(event) {
-            event.preventDefault(); // Prevent default form submission
-
-            const name = document.getElementById('name').value;
-            const email = document.getElementById('email').value;
-            const message = document.getElementById('message').value;
-
-            const subject = encodeURIComponent(`Portfolio Contact from ${name}`);
-            const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
-
-            window.location.href = `mailto:lt.bilalahmad@gmail.com?subject=${subject}&body=${body}`;
-
-            // Optionally clear the form after opening email client
-            this.reset();
+    // Project category filters
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectItems = document.querySelectorAll('.project-item');
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+          b.classList.remove('active');
+          b.classList.add('text-zinc-400');
         });
-         // JavaScript for "Read More" functionality on project descriptions
-        document.addEventListener('DOMContentLoaded', () => {
-            document.querySelectorAll('.key-project-description').forEach(description => {
-                const button = description.nextElementSibling; // Get the button right after the description
+        btn.classList.add('active');
+        btn.classList.remove('text-zinc-400');
 
-                // Check if the button exists and if the content actually overflows
-                if (button && button.classList.contains('read-more-btn')) {
-                    // Use a slight delay to ensure CSS has rendered and scrollHeight is accurate
-                    setTimeout(() => {
-                        if (description.scrollHeight > description.clientHeight) {
-                            button.style.display = 'block'; // Show the button only if text is truncated
-                        } else {
-                            button.style.display = 'none'; // Hide button if content fits naturally
-                        }
-                    }, 50); // Small delay, adjust if needed
-
-                    button.addEventListener('click', () => {
-                        description.classList.toggle('expanded');
-                        if (description.classList.contains('expanded')) {
-                            button.textContent = 'Show Less';
-                        } else {
-                            button.textContent = 'Read More';
-                        }
-                    });
-                }
-            });
+        const filter = btn.dataset.filter;
+        projectItems.forEach(item => {
+          if (filter === 'all' || item.dataset.category === filter) {
+            item.classList.remove('hidden');
+          } else {
+            item.classList.add('hidden');
+          }
         });
-        
-    </script>
+      });
+    });
+
+    // Copy email button
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    copyEmailBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('lt.bilalahmad@gmail.com');
+        copyEmailBtn.textContent = 'Copied!';
+        setTimeout(() => { copyEmailBtn.textContent = 'Copy'; }, 2000);
+      } catch {
+        window.location.href = 'mailto:lt.bilalahmad@gmail.com';
+      }
+    });
+
+    // Mailto contact form
+    document.getElementById('contactForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+      window.location.href = `mailto:lt.bilalahmad@gmail.com?subject=${subject}&body=${body}`;
+      this.reset();
+    });
+  </script>
 </body>
 </html>
